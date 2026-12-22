@@ -84,8 +84,10 @@ curl -s -X POST -H "Authorization: Bearer $T" -H 'Content-Type: application/json
 - Changer le mot de passe ou le jeton Claude : modifier `secrets/chinois.env`, puis
   `docker compose up -d chinois`. Le jeton (`claude setup-token`) dure un an ; sans lui, les révisions
   continuent et seul le contenu écrit par Claude s'arrête.
-- Données : volume `my-infra_chinois_data` (`chinois.db` et voix gardées), **pas encore inclus** dans
-  `scripts/backup.sh`.
+- Données : volume `my-infra_chinois_data` (`chinois.db`, voix gardées, `copies/`). L'app copie sa base
+  chaque nuit à 4 h dans `copies/` et garde sept jours. Ces copies restent sur le VPS, à la demande
+  d'Aurélien : `scripts/backup.sh` ne les prend pas. Restauration et pannes : `README.md` du sous-module.
+- L'app prévient sur sa page d'accueil quand le jeton est refusé, ou un mois avant sa fin.
 - `docker compose logs chinois` : la ligne « Prêt » doit dire « Voix : oui. Écoute : oui. »
 
 ## Réception des mails (`inbox@aurelienb.com`)
