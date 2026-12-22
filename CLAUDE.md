@@ -29,7 +29,7 @@ personnel en sous-modules, sauvegardes. Un push sur `main` redéploie le VPS.
 1. Ne jamais committer de secrets, d'identifiants ou de fichiers `.env` ; les secrets viennent de
    l'environnement (fichiers de `secrets/`, générés par `scripts/bootstrap.sh`). Valider toute
    entrée externe à la frontière.
-2. Tout service privé passe par le middleware `sso@file` ; aucun port d'application n'est publié
+2. Tout service privé passe par le middleware `sso@file`, sauf l'app de chinois (`docs/security.md`) ; aucun port d'application n'est publié
    sur l'hôte (seul Traefik publie 80 et 443).
 3. Toute image est épinglée à une version exacte, et chaque service a une limite mémoire
    (`mem_limit`).

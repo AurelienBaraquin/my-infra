@@ -19,7 +19,7 @@ doit exister (vérifié par `scripts/check-docs.mjs`).
        réseau `proxy`│              │réseau `dashboard-edge` (dédié)
    ┌─────────┬───────┼─────────┐    ▼
    ▼         ▼       ▼         ▼   dashboard app ──(réseau `dashboard-internal`)──▶ PostgreSQL
-portfolio pixelquest demo-sites chinese-notebook slasher, portainer (SSO), chinois (SSO)
+portfolio pixelquest demo-sites chinese-notebook slasher, portainer (SSO), chinois (mot de passe)
 ```
 
 ## 2. Arborescence

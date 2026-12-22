@@ -17,7 +17,7 @@
 | Authelia (portail SSO) | [auth.aurelienb.com](https://auth.aurelienb.com) | — | `core` |
 | Dashboard Traefik | [traefik.aurelienb.com](https://traefik.aurelienb.com) | SSO | `core` |
 | Portainer | [portainer.aurelienb.com](https://portainer.aurelienb.com) | SSO + login | `tools` |
-| Chinois — apprentissage du mandarin (Node, dépôt privé) | [chinois.aurelienb.com](https://chinois.aurelienb.com) | SSO + mot de passe | `tools` |
+| Chinois — apprentissage du mandarin (Node, dépôt privé) | [chinois.aurelienb.com](https://chinois.aurelienb.com) | mot de passe de l'app | `tools` |
 | Miku, Manifeste | — | archivés (`--profile archived`) | `apps` |
 
 Hors Compose : l'agent **Hermes** tourne directement sur l'hôte (config de référence dans

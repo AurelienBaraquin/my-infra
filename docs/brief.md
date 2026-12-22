@@ -37,7 +37,7 @@ Hors périmètre :
 
 ## Priorités
 
-1. Sécurité : rien de privé sans SSO 2FA, aucun accès direct à l'origine, aucun secret dans git.
+1. Sécurité : rien de privé sans SSO 2FA (exception : l'app de chinois, protégée par son mot de passe), aucun accès direct à l'origine, aucun secret dans git.
 2. Fiabilité : healthchecks, déploiement reproductible, sauvegardes.
 3. Simplicité d'extension : ajouter un service = quelques labels.
 4. Sobriété : le VPS n'a que 2 vCPU et 2 Go de RAM.

@@ -44,7 +44,7 @@ services:
     labels:
       traefik.enable: "true"
       traefik.http.routers.chinois.rule: Host(`chinois.${DOMAIN}`)
-      traefik.http.routers.chinois.middlewares: sso@file
+      # Pas de sso@file, à la demande d'Aurélien : l'app a son propre mot de passe (docs/security.md).
       traefik.http.services.chinois.loadbalancer.server.port: "8080"
 
 volumes:

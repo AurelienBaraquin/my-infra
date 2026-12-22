@@ -23,7 +23,7 @@ Modèle de sécurité du VPS : ce qui est exposé, comment l'accès est contrôl
 
 ## Contrôle d'accès
 
-- Services privés (Portainer, tableau de bord Traefik, dashboard, app de chinois) : middleware `sso@file` =
+- Services privés (Portainer, tableau de bord Traefik, dashboard) : middleware `sso@file` =
   suppression des en-têtes `Remote-*` du client puis forward-auth Authelia, politique
   `two_factor` sur `*.aurelienb.com`, refus par défaut.
 - Sessions : 2 h d'inactivité, 12 h maximum, 1 mois avec « se souvenir de moi ». Bannissement 1 h
@@ -31,7 +31,10 @@ Modèle de sécurité du VPS : ce qui est exposé, comment l'accès est contrôl
 - Dashboard : accès machine par jeton `Bearer dsh_…` sur `/api/*` et `/mcp` uniquement, vérifié par
   l'app ; l'app n'est joignable que par Traefik (réseau `dashboard-edge`). Détails :
   `dashboard/app/docs/security.md`.
-- App de chinois : SSO puis mot de passe propre à l'app. Elle lance Claude Code sans aucun outil, avec le
+- App de chinois : **sans SSO** (exception demandée par Aurélien), protégée par son seul mot de passe.
+  Toutes ses routes `/api/*` l'exigent, sauf la connexion et `/api/sante` ; les fichiers de l'app (page,
+  cours, sons) sont publics. 10 essais ratés par adresse et 100 en tout par quart d'heure ; un appareil
+  reste connecté un an après sa dernière utilisation. Elle lance Claude Code sans aucun outil, avec le
   jeton d'abonnement d'Aurélien (`secrets/chinois.env`) : ne pas l'ouvrir à d'autres personnes.
 - Portainer a un accès complet au socket Docker : double barrière SSO + login Portainer.
 - Traefik ne voit le socket Docker qu'à travers `socket-proxy` (lecture seule de `containers`,
