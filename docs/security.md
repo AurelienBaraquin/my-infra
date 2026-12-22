@@ -12,6 +12,8 @@ Modèle de sécurité du VPS : ce qui est exposé, comment l'accès est contrôl
   sans nom d'hôte valide). Un accès direct à l'IP renvoie 403.
 - Les en-têtes `X-Forwarded-*` ne sont crus que venant de Cloudflare (`forwardedHeaders.trustedIPs`
   dans `core/traefik/traefik.yml`) ; la limite de débit utilise `CF-Connecting-IP`.
+- Caméra, micro et géolocalisation sont interdits à tous les sites (`Permissions-Policy` du middleware
+  `security-headers`) ; seule exception, le micro pour `chinois.aurelienb.com`.
 - TLS : public chez Cloudflare ; Cloudflare → VPS en « Full (strict) » avec le certificat Origin
   CA (`*.aurelienb.com`, expire en 2041), TLS 1.2 minimum.
 
