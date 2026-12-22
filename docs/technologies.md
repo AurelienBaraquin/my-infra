@@ -42,6 +42,12 @@ binaire).
 
 Administration Docker (`tools/compose.yml`), volume `my-infra_portainer_data`, derrière le SSO.
 
+## App de chinois : Node 24, SQLite, sherpa-onnx, Claude Code
+
+Serveur Node avec `node:sqlite`, synthèse Matcha et reconnaissance SenseVoice par sherpa-onnx, et
+`claude -p` sur l'abonnement (`tools/compose.yml`, sous-module `chinois/`). Piège : les modèles de voix
+prennent 250 à 400 Mo ; ils tournent dans des processus lancés à la demande et arrêtés après 90 s.
+
 ## PostgreSQL 17
 
 Base du dashboard (`dashboard/compose.yml`), réseau interne sans accès sortant,

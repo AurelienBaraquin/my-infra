@@ -69,7 +69,7 @@ remplacer `data/authelia/db.sqlite3`, redémarrer.
 
 Zone `aurelienb.com`, enregistrements **proxied** ; MX et SPF de l'apex gérés par Cloudflare Email
 Routing (ne pas les modifier à la main). Sous-domaines en place : apex, `www`, `auth`,
-`traefik`, `dash`, `portainer`, `chinesenote`, `slasher`, `miku`, `manifeste`, `onlyfans` (redirection). Un
+`traefik`, `dash`, `portainer`, `chinesenote`, `slasher`, `chinois`, `miku`, `manifeste`, `onlyfans` (redirection). Un
 jeton API (droits DNS) est dans `secrets/cloudflare_api_token` :
 
 ```bash
@@ -78,6 +78,15 @@ curl -s -X POST -H "Authorization: Bearer $T" -H 'Content-Type: application/json
   https://api.cloudflare.com/client/v4/zones/$Z/dns_records \
   -d '{"type":"CNAME","name":"nouveau","content":"aurelienb.com","proxied":true}'
 ```
+
+## App de chinois
+
+- Changer le mot de passe ou le jeton Claude : modifier `secrets/chinois.env`, puis
+  `docker compose up -d chinois`. Le jeton (`claude setup-token`) dure un an ; sans lui, les révisions
+  continuent et seul le contenu écrit par Claude s'arrête.
+- Données : volume `my-infra_chinois_data` (`chinois.db` et voix gardées), **pas encore inclus** dans
+  `scripts/backup.sh`.
+- `docker compose logs chinois` : la ligne « Prêt » doit dire « Voix : oui. Écoute : oui. »
 
 ## Réception des mails (`inbox@aurelienb.com`)
 

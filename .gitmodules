@@ -19,3 +19,6 @@
 [submodule "slasher"]
 	path = slasher
 	url = https://github.com/AurelienBaraquin/slasher.git
+[submodule "chinois"]
+	path = chinois
+	url = git@github.com:AurelienBaraquin/apprendre-le-chinois.git

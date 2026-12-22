@@ -41,6 +41,9 @@ Slasher n'a pas de Dockerfile dans son dépôt : il est construit par `apps/slas
 (contexte = le sous-module `slasher/`, build Vite puis Caddy). Le même bump suffit pour le mettre à
 jour ; `index.html` est servi en `no-cache`, la nouvelle version est donc visible tout de suite.
 
+L'app de chinois (`chinois/`) télécharge ses modèles de voix au premier build (environ 1 Go avec l'image de
+base) ; les suivants reprennent le cache.
+
 ## Déployer à la main
 
 ```bash

@@ -24,6 +24,13 @@ gen dashboard_encryption_key 32
 gen backup_passphrase 48
 touch secrets/pixel_quest.env
 
+# App de chinois : mot de passe initial, à changer à la main ; le jeton Claude est à ajouter.
+if [[ ! -s secrets/chinois.env ]]; then
+  printf 'MOT_DE_PASSE=%s\nCLAUDE=abonnement\nCLAUDE_CODE_OAUTH_TOKEN=\n' "$(openssl rand -hex 12)" > secrets/chinois.env
+  chmod 600 secrets/chinois.env
+  echo "• secrets/chinois.env créé — y ajouter le jeton de « claude setup-token »"
+fi
+
 # URL complète pour l'app (dérivée du mot de passe ; régénérée s'il change).
 url="postgres://dashboard:$(cat secrets/dashboard_db_password)@db:5432/dashboard"
 if [[ ! -s secrets/dashboard_database_url || $(cat secrets/dashboard_database_url) != "$url" ]]; then

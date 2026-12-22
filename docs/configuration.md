@@ -27,6 +27,7 @@ un avertissement.
 | `backup_passphrase` | `scripts/backup.sh` (chiffrement de la copie R2) — **à copier aussi hors du VPS** | 48 octets hex |
 | `r2_backup.env` | `scripts/backup.sh` (`R2_ACCOUNT`, `R2_BUCKET`, `R2_KEY_ID`, `R2_SECRET`) ; identifiants S3 dérivés d'un jeton Cloudflare (id du jeton, sha256 de sa valeur) | à la main |
 | `pixel_quest.env` | PixelQuest (`API_KEY`, `TURSO_DATABASE_URL`, `TURSO_DATABASE_TOKEN`) | à remplir à la main |
+| `chinois.env` | app de chinois (`MOT_DE_PASSE`, `CLAUDE`, `CLAUDE_CODE_OAUTH_TOKEN` ; autres réglages : `.env.exemple` de son dépôt) | mot de passe au premier lancement ; jeton d'un an à la main (`claude setup-token`) |
 | `cloudflare_api_token` | opérations DNS, `scripts/cloudflare-email.sh` (droits : DNS, Email Routing, Workers Scripts, R2) | à la main |
 
 `scripts/bootstrap.sh` ne régénère jamais un secret existant. Variables de bootstrap facultatives :

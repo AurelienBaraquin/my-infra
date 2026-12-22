@@ -27,7 +27,29 @@ services:
       traefik.http.routers.portainer.middlewares: sso@file
       traefik.http.services.portainer.loadbalancer.server.port: "9000"
 
+  # chinois.aurelienb.com — app de mandarin d'Aurélien (Node, SQLite, voix et reconnaissance locales).
+  # Limite haute : un modèle de voix et deux appels à Claude Code peuvent se croiser quelques secondes ;
+  # au repos, seul le serveur Node reste en mémoire.
+  chinois:
+    <<: *tool
+    build: ../chinois
+    init: true
+    env_file: ../secrets/chinois.env
+    environment:
+      TZ: ${TZ}
+    cap_drop: [ALL]
+    mem_limit: 1100m
+    volumes:
+      - chinois_data:/donnees
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.chinois.rule: Host(`chinois.${DOMAIN}`)
+      traefik.http.routers.chinois.middlewares: sso@file
+      traefik.http.services.chinois.loadbalancer.server.port: "8080"
+
 volumes:
+  chinois_data:
+    name: my-infra_chinois_data
   portainer_data:
     name: my-infra_portainer_data  # volume existant, conservé tel quel
 

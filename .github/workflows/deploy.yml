@@ -19,7 +19,7 @@ jobs:
         run: |
           cp .env.example .env
           mkdir -p secrets ssl/cloudflare
-          touch secrets/{authelia_jwt_secret,authelia_session_secret,authelia_storage_encryption_key,pixel_quest.env}
+          touch secrets/{authelia_jwt_secret,authelia_session_secret,authelia_storage_encryption_key,pixel_quest.env,chinois.env}
           docker compose config --quiet
 
   deploy:

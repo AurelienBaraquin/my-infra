@@ -24,8 +24,8 @@ Dans le périmètre :
 
 - Le proxy d'entrée, le TLS et la protection (Cloudflare + Traefik).
 - Le SSO avec double authentification devant tout ce qui est privé (Authelia).
-- Le déploiement des sites publics (portfolio, PixelQuest, sites démo, Chinese Notebook, Slasher) et du
-  dashboard, chacun dans son dépôt en sous-module.
+- Le déploiement des sites publics (portfolio, PixelQuest, sites démo, Chinese Notebook, Slasher), du
+  dashboard et de l'app de chinois (privée), chacun dans son dépôt en sous-module.
 - Le déploiement continu, les sauvegardes, les secrets.
 
 Hors périmètre :
