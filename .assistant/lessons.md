@@ -26,3 +26,8 @@ Erreurs commises (par une personne ou un agent IA) et ce qui les empêche désor
   détecté quand un changement de `docs/README.md` a disparu entre l'édition et le commit — ne
   jamais pousser tant qu'il reste des modifications locales dans `~/my-infra` (commiter tout
   d'abord), ou travailler dans un autre clone ; attendre la fin du déploiement avant d'éditer.
+- 2026-12-22 — Tous les sons de l'app de chinois étaient décalés d'environ un mot (是 disait 她) : un
+  outil de publication avait ajouté une étiquette C2PA de 5 822 octets en tête de chaque paquet MP3,
+  alors que l'index découpe par position — détecté par Aurélien — le serveur refuse désormais de
+  démarrer si un découpage est faux (`controlerSons`), et `essais/sons.mjs` écoute chaque son. Vérifier
+  qu'un média dit la bonne chose, pas seulement qu'il se lit.
