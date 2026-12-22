@@ -42,11 +42,11 @@ binaire).
 
 Administration Docker (`tools/compose.yml`), volume `my-infra_portainer_data`, derrière le SSO.
 
-## App de chinois : Node 24, SQLite, sherpa-onnx, Claude Code
+## App de chinois : Node 24, SQLite, sherpa-onnx, onnxruntime, Claude Code
 
-Serveur Node avec `node:sqlite`, synthèse Matcha et reconnaissance SenseVoice par sherpa-onnx, et
-`claude -p` sur l'abonnement (`tools/compose.yml`, sous-module `chinois/`). Piège : les modèles de voix
-prennent 250 à 400 Mo ; ils tournent dans des processus lancés à la demande et arrêtés après 90 s.
+Serveur Node avec `node:sqlite`, synthèse Matcha par sherpa-onnx, reconnaissance SenseVoice par
+onnxruntime (statistiques d'usage coupées par `ORT_DISABLE_TELEMETRY`), et `claude -p` sur l'abonnement (`tools/compose.yml`, sous-module `chinois/`). Piège : les modèles de voix
+prennent 250 à 550 Mo ; ils tournent dans des processus lancés à la demande et arrêtés après 90 s.
 
 ## PostgreSQL 17
 
